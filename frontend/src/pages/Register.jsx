@@ -21,7 +21,6 @@ const Register = () => {
   const navigate = useNavigate();
 
   const handleChange = (e) => {
-    console.log("ROLE:-----", e.target.value)
     setFormData({ ...formData, [e.target.id]: e.target.value });
   };
 

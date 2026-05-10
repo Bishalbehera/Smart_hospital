@@ -14,7 +14,7 @@ const TelemedicineCall = ({ roomId, userId, onEndCall }) => {
   const peersRef = useRef([]);
 
   useEffect(() => {
-    socketRef.current = io('/'); // Assuming backend is on same host or proxied
+    socketRef.current = io(import.meta.env.VITE_API_BASE_URL || '/'); // Using env variable for API base URL
 
     navigator.mediaDevices.getUserMedia({ video: true, audio: true }).then(stream => {
       setStream(stream);

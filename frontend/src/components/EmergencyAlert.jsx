@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import io from 'socket.io-client';
 import { AlertCircle, Bell, X } from 'lucide-react';
 
-const socket = io('/', { path: '/socket.io' }); // Assumes backend and frontend are on same host or proxied
+const socket = io(import.meta.env.VITE_API_BASE_URL || '/', { path: '/socket.io' }); 
 
 const EmergencyAlert = ({ userRole }) => {
   const [alerts, setAlerts] = useState([]);
